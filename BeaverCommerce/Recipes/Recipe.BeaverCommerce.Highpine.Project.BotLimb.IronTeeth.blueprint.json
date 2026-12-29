@@ -1,0 +1,31 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Highpine.Project.BotLimb.IronTeeth",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Highpine.Project.BotLimb.IronTeeth.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "BotLimb",
+        "Amount": 53
+      }
+    ],
+    "Products": [],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/BotLimbIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Highpine",
+    "Sends": "BotLimb",
+    "FlightHours": 72.0,
+    "Flights": 0,
+    "FullPayment": 0,
+    "IsProject": true,
+    "Science": 5000,
+    "CountsAs": 1
+  }
+}

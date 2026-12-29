@@ -1,0 +1,17 @@
+{
+  "TemplateCollectionSpec": {
+    "CollectionId": "Buildings.Folktails",
+    "Blueprints#append": [
+      "Buildings/BeaverCommerce/LanternDock/LanternDock.Folktails.blueprint",
+      "Buildings/BeaverCommerce/CommerceFirstCart/CommerceFirstCart.Folktails.blueprint",
+      "Buildings/BeaverCommerce/CommerceTreeRoad/CommerceTreeRoad.Folktails.blueprint",
+      "Buildings/BeaverCommerce/CommerceReadingLantern/CommerceReadingLantern.Folktails.blueprint",
+      "Buildings/BeaverExpeditions/ScoutBurrow/ScoutBurrow.Folktails.blueprint",
+      "Buildings/BeaverExpeditions/TrailYard/TrailYard.Folktails.blueprint",
+      "Buildings/BeaverExpeditions/Outfitter/Outfitter.Folktails.blueprint",
+      "Buildings/BeaverExpeditions/RopeRoadStation/RopeRoadStation.Folktails.blueprint",
+      "Buildings/BeaverExpeditions/ExpeditionsOldGate/ExpeditionsOldGate.Folktails.blueprint",
+      "Buildings/BeaverExpeditions/ExpeditionsFirstSpring/ExpeditionsFirstSpring.Folktails.blueprint"
+    ]
+  }
+}

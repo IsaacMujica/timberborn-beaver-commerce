@@ -1,0 +1,37 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Rustdeep.Project.Explosives.Folktails",
+    "BackwardCompatibleIds": [
+      "BeaverCommerce.Rustdeep.Mine.Folktails"
+    ],
+    "DisplayLocKey": "BeaverCommerce.Rustdeep.Project.Explosives.Folktails.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "Explosives",
+        "Amount": 258
+      },
+      {
+        "Id": "Log",
+        "Amount": 20
+      }
+    ],
+    "Products": [],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/ExplosivesIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Rustdeep",
+    "Sends": "Explosives",
+    "FlightHours": 72.0,
+    "Flights": 0,
+    "FullPayment": 0,
+    "IsProject": true,
+    "Science": 5000,
+    "CountsAs": 1
+  }
+}

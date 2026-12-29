@@ -1,0 +1,36 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Willowford.Gear.IronTeeth",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Willowford.Gear.IronTeeth.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "Gear",
+        "Amount": 229
+      }
+    ],
+    "Products": [
+      {
+        "Id": "TreatedPlank",
+        "Amount": 163
+      }
+    ],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/TreatedPlankIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Willowford",
+    "Sends": "Gear",
+    "FlightHours": 72.0,
+    "Flights": 5,
+    "FullPayment": 192,
+    "IsProject": false,
+    "Science": 0,
+    "CountsAs": 0
+  }
+}

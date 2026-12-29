@@ -1,0 +1,17 @@
+{
+  "TemplateCollectionSpec": {
+    "CollectionId": "Buildings.IronTeeth",
+    "Blueprints#append": [
+      "Buildings/BeaverCommerce/PlaneDock/PlaneDock.IronTeeth.blueprint",
+      "Buildings/BeaverCommerce/CommerceOldDrill/CommerceOldDrill.IronTeeth.blueprint",
+      "Buildings/BeaverCommerce/CommerceLogLift/CommerceLogLift.IronTeeth.blueprint",
+      "Buildings/BeaverCommerce/CommerceGreatGear/CommerceGreatGear.IronTeeth.blueprint",
+      "Buildings/BeaverExpeditions/SurveyTube/SurveyTube.IronTeeth.blueprint",
+      "Buildings/BeaverExpeditions/DrillYard/DrillYard.IronTeeth.blueprint",
+      "Buildings/BeaverExpeditions/ToolWorks/ToolWorks.IronTeeth.blueprint",
+      "Buildings/BeaverExpeditions/TubeRoadStation/TubeRoadStation.IronTeeth.blueprint",
+      "Buildings/BeaverExpeditions/ExpeditionsOldGate/ExpeditionsOldGate.IronTeeth.blueprint",
+      "Buildings/BeaverExpeditions/ExpeditionsFirstSpring/ExpeditionsFirstSpring.IronTeeth.blueprint"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "BlockObjectToolGroupSpec": {
+    "Id": "BeaverCommerce",
+    "Order": 82,
+    "NameLocKey": "BeaverCommerce.ToolGroup",
+    "Icon": "Sprites/BeaverCommerce/BeaverCommerceGroupIcon",
+    "FallbackGroup": false
+  }
+}

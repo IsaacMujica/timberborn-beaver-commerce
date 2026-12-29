@@ -1,0 +1,40 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Lanternreach.Catalyst.Folktails",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Lanternreach.Catalyst.Folktails.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "Catalyst",
+        "Amount": 455
+      },
+      {
+        "Id": "Log",
+        "Amount": 20
+      }
+    ],
+    "Products": [
+      {
+        "Id": "BotChassis",
+        "Amount": 23
+      }
+    ],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/BotChassisIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Lanternreach",
+    "Sends": "Catalyst",
+    "FlightHours": 72.0,
+    "Flights": 5,
+    "FullPayment": 29,
+    "IsProject": false,
+    "Science": 0,
+    "CountsAs": 0
+  }
+}

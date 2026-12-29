@@ -1,0 +1,14 @@
+{
+  "GoodCollectionSpec": {
+    "CollectionId": "Folktails",
+    "Goods#append": [
+      "TrailBundle",
+      "CampBundle",
+      "CarryBundle",
+      "HealerBundle",
+      "SurveyBundle",
+      "BridgeBundle",
+      "RiverBundle"
+    ]
+  }
+}

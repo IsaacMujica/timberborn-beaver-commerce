@@ -1,0 +1,14 @@
+{
+  "BeaverLookSpec": {
+    "Id": "BeaverCommerce.TraderHat.Folktails",
+    "Factions": [
+      "Folktails"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "LanternDock.Folktails"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/BeaverCommerce.TraderHat.Folktails.Model.blueprint"
+  }
+}

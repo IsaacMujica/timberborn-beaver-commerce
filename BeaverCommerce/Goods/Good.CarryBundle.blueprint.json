@@ -1,0 +1,25 @@
+{
+  "GoodSpec": {
+    "Id": "CarryBundle",
+    "BackwardCompatibleIds": [],
+    "ConsumptionEffects": [],
+    "GoodType": "Box",
+    "StockpileVisualization": "Box",
+    "VisibleContainer": "Box",
+    "ContainerColor": {
+      "r": 0.5,
+      "g": 0.34,
+      "b": 0.2,
+      "a": 1.0
+    },
+    "ContainerMaterial": "",
+    "CarryingAnimation": "CarryInHands",
+    "Weight": 1,
+    "GoodGroupId": "Materials",
+    "GoodOrder": 5302,
+    "Icon": "Sprites/BeaverExpeditions/CarryBundleIcon",
+    "ForceImport": false,
+    "DisplayNameLocKey": "Good.CarryBundle.DisplayName",
+    "PluralDisplayNameLocKey": "Good.CarryBundle.PluralDisplayName"
+  }
+}

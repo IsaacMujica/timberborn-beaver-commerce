@@ -1,0 +1,36 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Greasewick.BotLimb.IronTeeth",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Greasewick.BotLimb.IronTeeth.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "BotLimb",
+        "Amount": 53
+      }
+    ],
+    "Products": [
+      {
+        "Id": "BotChassis",
+        "Amount": 26
+      }
+    ],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/BotChassisIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Greasewick",
+    "Sends": "BotLimb",
+    "FlightHours": 72.0,
+    "Flights": 5,
+    "FullPayment": 32,
+    "IsProject": false,
+    "Science": 0,
+    "CountsAs": 0
+  }
+}

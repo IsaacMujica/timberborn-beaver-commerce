@@ -1,0 +1,40 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Maskhaven.Extract.Folktails",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Maskhaven.Extract.Folktails.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "Extract",
+        "Amount": 411
+      },
+      {
+        "Id": "Log",
+        "Amount": 20
+      }
+    ],
+    "Products": [
+      {
+        "Id": "BotHead",
+        "Amount": 24
+      }
+    ],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/BotHeadIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Maskhaven",
+    "Sends": "Extract",
+    "FlightHours": 72.0,
+    "Flights": 5,
+    "FullPayment": 25,
+    "IsProject": false,
+    "Science": 0,
+    "CountsAs": 0
+  }
+}

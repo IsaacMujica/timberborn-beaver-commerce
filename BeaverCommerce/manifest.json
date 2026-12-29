@@ -1,0 +1,27 @@
+{
+  "Name": "Beaver Commerce",
+  "Version": "0.7.0.11",
+  "Id": "LocalAI.BeaverCommerce",
+  "MinimumGameVersion": "1.1.2.9",
+  "Description": "Your Wonder reached somebody. Each launch founds a town far away, and those towns trade with you: contracts by air, trust, big town projects with a gift at the end, and scouts who travel up the river to find more. For both factions.",
+  "RequiredMods": [
+    {
+      "Id": "LocalAI.BeaverKit",
+      "MinimumVersion": "0.8.2.0"
+    }
+  ],
+  "OptionalMods": [
+    {
+      "Id": "eMka.ModSettings",
+      "MinimumVersion": "1.1.1"
+    },
+    {
+      "Id": "LocalAI.TimberbornBetterToolbar",
+      "MinimumVersion": "0.6.8.0"
+    },
+    {
+      "Id": "Isaac.HearthAndHarvest",
+      "MinimumVersion": "0.4.5"
+    }
+  ]
+}

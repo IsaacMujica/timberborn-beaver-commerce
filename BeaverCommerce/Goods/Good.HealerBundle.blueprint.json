@@ -1,0 +1,25 @@
+{
+  "GoodSpec": {
+    "Id": "HealerBundle",
+    "BackwardCompatibleIds": [],
+    "ConsumptionEffects": [],
+    "GoodType": "Box",
+    "StockpileVisualization": "Box",
+    "VisibleContainer": "Box",
+    "ContainerColor": {
+      "r": 0.36,
+      "g": 0.5,
+      "b": 0.3,
+      "a": 1.0
+    },
+    "ContainerMaterial": "",
+    "CarryingAnimation": "CarryInHands",
+    "Weight": 2,
+    "GoodGroupId": "Materials",
+    "GoodOrder": 5303,
+    "Icon": "Sprites/BeaverExpeditions/HealerBundleIcon",
+    "ForceImport": false,
+    "DisplayNameLocKey": "Good.HealerBundle.DisplayName",
+    "PluralDisplayNameLocKey": "Good.HealerBundle.PluralDisplayName"
+  }
+}

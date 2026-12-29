@@ -1,0 +1,25 @@
+{
+  "GoodSpec": {
+    "Id": "SurveyBundle",
+    "BackwardCompatibleIds": [],
+    "ConsumptionEffects": [],
+    "GoodType": "Box",
+    "StockpileVisualization": "Box",
+    "VisibleContainer": "Box",
+    "ContainerColor": {
+      "r": 0.66,
+      "g": 0.6,
+      "b": 0.46,
+      "a": 1.0
+    },
+    "ContainerMaterial": "",
+    "CarryingAnimation": "CarryInHands",
+    "Weight": 2,
+    "GoodGroupId": "Materials",
+    "GoodOrder": 5304,
+    "Icon": "Sprites/BeaverExpeditions/SurveyBundleIcon",
+    "ForceImport": false,
+    "DisplayNameLocKey": "Good.SurveyBundle.DisplayName",
+    "PluralDisplayNameLocKey": "Good.SurveyBundle.PluralDisplayName"
+  }
+}

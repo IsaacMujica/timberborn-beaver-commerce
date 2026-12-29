@@ -1,0 +1,14 @@
+{
+  "BeaverLookSpec": {
+    "Id": "BeaverCommerce.OutfitterHat.Folktails",
+    "Factions": [
+      "Folktails"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "Outfitter.Folktails"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/BeaverCommerce.OutfitterHat.Folktails.Model.blueprint"
+  }
+}

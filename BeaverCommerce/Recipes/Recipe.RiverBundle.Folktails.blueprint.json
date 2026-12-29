@@ -1,0 +1,34 @@
+{
+  "RecipeSpec": {
+    "Id": "RiverBundle.Folktails",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "Good.RiverBundle.PluralDisplayName",
+    "CycleDurationInHours": 8.0,
+    "Ingredients": [
+      {
+        "Id": "TreatedPlank",
+        "Amount": 8
+      },
+      {
+        "Id": "Gear",
+        "Amount": 3
+      },
+      {
+        "Id": "MetalBlock",
+        "Amount": 2
+      }
+    ],
+    "Products": [
+      {
+        "Id": "RiverBundle",
+        "Amount": 1
+      }
+    ],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 5,
+    "Icon": "Sprites/BeaverExpeditions/RiverBundleIcon"
+  }
+}

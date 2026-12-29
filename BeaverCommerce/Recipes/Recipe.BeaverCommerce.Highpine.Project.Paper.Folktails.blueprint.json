@@ -1,0 +1,35 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Highpine.Project.Paper.Folktails",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Highpine.Project.Paper.Folktails.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "Paper",
+        "Amount": 938
+      },
+      {
+        "Id": "Log",
+        "Amount": 20
+      }
+    ],
+    "Products": [],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/PaperIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Highpine",
+    "Sends": "Paper",
+    "FlightHours": 72.0,
+    "Flights": 0,
+    "FullPayment": 0,
+    "IsProject": true,
+    "Science": 5000,
+    "CountsAs": 1
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Greasewick.Project.MetalPart.IronTeeth",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Greasewick.Project.MetalPart.IronTeeth.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "MetalPart",
+        "Amount": 196
+      }
+    ],
+    "Products": [],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/MetalPartIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Greasewick",
+    "Sends": "MetalPart",
+    "FlightHours": 72.0,
+    "Flights": 0,
+    "FullPayment": 0,
+    "IsProject": true,
+    "Science": 5000,
+    "CountsAs": 1
+  }
+}

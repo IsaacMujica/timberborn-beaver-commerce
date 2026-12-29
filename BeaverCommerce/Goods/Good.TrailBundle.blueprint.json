@@ -1,0 +1,25 @@
+{
+  "GoodSpec": {
+    "Id": "TrailBundle",
+    "BackwardCompatibleIds": [],
+    "ConsumptionEffects": [],
+    "GoodType": "Box",
+    "StockpileVisualization": "Box",
+    "VisibleContainer": "Box",
+    "ContainerColor": {
+      "r": 0.55,
+      "g": 0.47,
+      "b": 0.27,
+      "a": 1.0
+    },
+    "ContainerMaterial": "",
+    "CarryingAnimation": "CarryInHands",
+    "Weight": 1,
+    "GoodGroupId": "Materials",
+    "GoodOrder": 5300,
+    "Icon": "Sprites/BeaverExpeditions/TrailBundleIcon",
+    "ForceImport": false,
+    "DisplayNameLocKey": "Good.TrailBundle.DisplayName",
+    "PluralDisplayNameLocKey": "Good.TrailBundle.PluralDisplayName"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Highnest.Explosives.Folktails",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Highnest.Explosives.Folktails.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "Explosives",
+        "Amount": 258
+      },
+      {
+        "Id": "Log",
+        "Amount": 20
+      }
+    ],
+    "Products": [
+      {
+        "Id": "TreatedPlank",
+        "Amount": 186
+      }
+    ],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/TreatedPlankIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Highnest",
+    "Sends": "Explosives",
+    "FlightHours": 72.0,
+    "Flights": 5,
+    "FullPayment": 192,
+    "IsProject": false,
+    "Science": 0,
+    "CountsAs": 0
+  }
+}

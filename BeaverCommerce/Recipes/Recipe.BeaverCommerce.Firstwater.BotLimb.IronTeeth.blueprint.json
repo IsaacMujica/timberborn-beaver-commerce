@@ -1,0 +1,36 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Firstwater.BotLimb.IronTeeth",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Firstwater.BotLimb.IronTeeth.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "BotLimb",
+        "Amount": 53
+      }
+    ],
+    "Products": [
+      {
+        "Id": "MetalBlock",
+        "Amount": 153
+      }
+    ],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/MetalBlockIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Firstwater",
+    "Sends": "BotLimb",
+    "FlightHours": 72.0,
+    "Flights": 5,
+    "FullPayment": 146,
+    "IsProject": false,
+    "Science": 0,
+    "CountsAs": 0
+  }
+}

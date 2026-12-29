@@ -1,0 +1,36 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Rustdeep.Extract.IronTeeth",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Rustdeep.Extract.IronTeeth.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "Extract",
+        "Amount": 411
+      }
+    ],
+    "Products": [
+      {
+        "Id": "MetalBlock",
+        "Amount": 117
+      }
+    ],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/MetalBlockIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Rustdeep",
+    "Sends": "Extract",
+    "FlightHours": 72.0,
+    "Flights": 5,
+    "FullPayment": 146,
+    "IsProject": false,
+    "Science": 0,
+    "CountsAs": 0
+  }
+}

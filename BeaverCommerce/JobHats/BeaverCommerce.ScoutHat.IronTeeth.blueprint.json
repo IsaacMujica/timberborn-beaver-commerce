@@ -1,0 +1,14 @@
+{
+  "BeaverLookSpec": {
+    "Id": "BeaverCommerce.ScoutHat.IronTeeth",
+    "Factions": [
+      "IronTeeth"
+    ],
+    "Age": "Adult",
+    "Workplaces": [
+      "SurveyTube.IronTeeth"
+    ],
+    "Priority": 10,
+    "HatModel": "JobHats/BeaverCommerce.ScoutHat.IronTeeth.Model.blueprint"
+  }
+}

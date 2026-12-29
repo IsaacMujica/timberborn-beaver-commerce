@@ -1,0 +1,30 @@
+{
+  "RecipeSpec": {
+    "Id": "SurveyBundle.IronTeeth",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "Good.SurveyBundle.PluralDisplayName",
+    "CycleDurationInHours": 5.0,
+    "Ingredients": [
+      {
+        "Id": "TreatedPlank",
+        "Amount": 3
+      },
+      {
+        "Id": "MetalPart",
+        "Amount": 2
+      }
+    ],
+    "Products": [
+      {
+        "Id": "SurveyBundle",
+        "Amount": 1
+      }
+    ],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 5,
+    "Icon": "Sprites/BeaverExpeditions/SurveyBundleIcon"
+  }
+}

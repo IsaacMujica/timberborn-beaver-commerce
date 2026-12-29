@@ -1,0 +1,25 @@
+{
+  "GoodSpec": {
+    "Id": "RiverBundle",
+    "BackwardCompatibleIds": [],
+    "ConsumptionEffects": [],
+    "GoodType": "Box",
+    "StockpileVisualization": "Box",
+    "VisibleContainer": "Box",
+    "ContainerColor": {
+      "r": 0.26,
+      "g": 0.42,
+      "b": 0.5,
+      "a": 1.0
+    },
+    "ContainerMaterial": "",
+    "CarryingAnimation": "CarryInHands",
+    "Weight": 3,
+    "GoodGroupId": "Materials",
+    "GoodOrder": 5306,
+    "Icon": "Sprites/BeaverExpeditions/RiverBundleIcon",
+    "ForceImport": false,
+    "DisplayNameLocKey": "Good.RiverBundle.DisplayName",
+    "PluralDisplayNameLocKey": "Good.RiverBundle.PluralDisplayName"
+  }
+}

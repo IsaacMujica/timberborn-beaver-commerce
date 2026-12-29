@@ -1,0 +1,25 @@
+{
+  "GoodSpec": {
+    "Id": "BridgeBundle",
+    "BackwardCompatibleIds": [],
+    "ConsumptionEffects": [],
+    "GoodType": "Box",
+    "StockpileVisualization": "Box",
+    "VisibleContainer": "Box",
+    "ContainerColor": {
+      "r": 0.42,
+      "g": 0.36,
+      "b": 0.32,
+      "a": 1.0
+    },
+    "ContainerMaterial": "",
+    "CarryingAnimation": "CarryInHands",
+    "Weight": 2,
+    "GoodGroupId": "Materials",
+    "GoodOrder": 5305,
+    "Icon": "Sprites/BeaverExpeditions/BridgeBundleIcon",
+    "ForceImport": false,
+    "DisplayNameLocKey": "Good.BridgeBundle.DisplayName",
+    "PluralDisplayNameLocKey": "Good.BridgeBundle.PluralDisplayName"
+  }
+}

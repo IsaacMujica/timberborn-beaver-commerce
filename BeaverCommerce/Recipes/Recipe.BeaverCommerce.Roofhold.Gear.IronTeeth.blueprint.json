@@ -1,0 +1,36 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Roofhold.Gear.IronTeeth",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Roofhold.Gear.IronTeeth.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "Gear",
+        "Amount": 229
+      }
+    ],
+    "Products": [
+      {
+        "Id": "BotChassis",
+        "Amount": 32
+      }
+    ],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/BotChassisIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Roofhold",
+    "Sends": "Gear",
+    "FlightHours": 72.0,
+    "Flights": 5,
+    "FullPayment": 32,
+    "IsProject": false,
+    "Science": 0,
+    "CountsAs": 0
+  }
+}
