@@ -54,7 +54,9 @@ namespace BeaverExpeditions
             _root.AddToClassList("bg-sub-box--green");
             AddRow("Pack.Level", () => _texts.T("Part", Plan.Level, _texts.T($"Part.{Plan.Level}.Name")), (plan, by) => plan.ChangeLevel(by));
             AddRow("Pack.Food", () => _texts.T("Pack.Days", Plan.FoodDays, Plan.MostFoodDays(_titles)), (plan, by) => plan.ChangeFood(by));
+            AddRow("Pack.FoodKind", () => Name(Plan.TakesTravelFood ? _post.Spec.TravelFood : _post.Spec.Food), (plan, _) => plan.ChangeFoodKind(), () => _post.HasTravelFood);
             AddRow("Pack.Letters", () => Plan.Letters.ToString(), (plan, by) => plan.ChangeLetters(by));
+            AddRow("Pack.Book", () => Plan.TakesBook ? OneOf(_post.Spec.Book) : _texts.T("Pack.NoBook"), (plan, _) => plan.ChangeBook(), () => ExpeditionSettings.Books);
             AddRow("Pack.Medicine", () => Plan.Medicine.ToString(), (plan, by) => plan.ChangeMedicine(by));
             AddRow("Pack.Bundles", () => Plan.Bundles.ToString(), (plan, by) => plan.ChangeBundles(by));
             AddRow("Pack.BestBundle", () => Name(_post.Spec.Bundles[Plan.BestBundle - 1]), (plan, by) => plan.ChangeBestBundle(by));
@@ -133,12 +135,24 @@ namespace BeaverExpeditions
             var way = _post.DaysOfWay;
             Add("Way", way);
             if (Plan.FoodDays <= Plan.TooFewDays(way)) Add("Way.TooFar", Plan.FoodDays);
+            if (Plan.TakesTravelFood) Add("Pack.TravelFood");
+            if (ExpeditionSettings.Books) AddBookAdvice();
             _lines.Add(string.Join("   ", _post.Supplies(_titles).Where(supply => supply.Value > 0).Select(supply => $"{Name(supply.Key)} {_post.Stock(supply.Key)}/{supply.Value}")));
             if (Plan.Bundles > _titles.Count(title => title >= 1)) Add("BundlesNeedTitle", _texts.Title(1));
             Add("Price", _post.Price(_titles), _science.SciencePoints);
             var missing = _post.WhatIsMissing();
             if (missing != Obstacle.None) Add("Missing." + missing, Plan.Crew, _texts.Title(RiverRules.LeaderTitle(Plan.Level)));
             if (_log.Journal.Count > 0) _lines.Add("\n" + _texts.Entry(_log.Journal[_log.Journal.Count - 1]));
+        }
+
+        /// <summary>What the team will miss, before it leaves. Never shown for a trip that a team can do as well without.</summary>
+        private void AddBookAdvice()
+        {
+            if (Plan.Bold && Plan.Letters == 0) Add("Pack.NoPaper");
+            if (Plan.TakesBook || RiverRules.Harder(Plan.Level) <= 0) return;
+            Add("NoBook." + Plan.Level, OneOf(_post.Spec.Book));
+            var isLast = Plan.Level == RiverRules.Levels;
+            if (isLast && _log.InPart(Plan.Level).Any(place => _log.Book.Places[place].Kind == PlaceKind.City && !_log.Found.Contains(place))) Add("NoBook.City");
         }
 
         private void AddTrip()
@@ -170,6 +184,7 @@ namespace BeaverExpeditions
                 Add("Report", _post.Now - report.Day, report.Scouts, report.DaysHome, report.SupplyDays);
                 if (report.Hurt > 0) Add("Report.Hurt", report.Hurt);
                 Add(report.Letters > 0 ? "Report.Letters" : "Report.NoLetters", report.Letters);
+                if (Trip.Book >= TripBook.Whole) Add(report.BookIsWhole ? "Report.Book" : "Report.WornBook", OneOf(_post.Spec.Book));
             }
             else Add("Report.None");
 
@@ -200,10 +215,12 @@ namespace BeaverExpeditions
 
         private string Name(string good) => _goods.GetGood(good).PluralDisplayName.Value;
 
+        private string OneOf(string good) => _goods.GetGood(good).DisplayName.Value;
+
         private void Add(string key, params object[] values) => _lines.Add(_texts.T(key, values));
 
         /// <summary>A name, the value, and a button on each side of it.</summary>
-        private void AddRow(string key, Func<string> value, Action<TripPlan, int> change)
+        private void AddRow(string key, Func<string> value, Action<TripPlan, int> change, Func<bool> visible = null)
         {
             var row = new VisualElement();
             row.style.flexDirection = FlexDirection.Row;
@@ -219,7 +236,7 @@ namespace BeaverExpeditions
             row.Add(label);
             row.Add(Step("+", () => _post.ChangePlan(plan => change(plan, 1))));
             _values.Add((label, value));
-            _parts.Add((row, () => !Trip.IsRunning));
+            _parts.Add((row, () => !Trip.IsRunning && (visible == null || visible())));
             _root.Add(row);
         }
 

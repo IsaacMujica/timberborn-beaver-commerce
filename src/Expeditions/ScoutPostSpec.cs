@@ -8,6 +8,9 @@ namespace BeaverExpeditions
     {
         [Serialize] public string Food { get; init; }
 
+        /// <summary>Food that takes less room, of another mod. Empty while that mod isn't there.</summary>
+        [Serialize] public string TravelFood { get; init; }
+
         [Serialize] public string Water { get; init; }
 
         /// <summary>The good a letter is written on.</summary>
@@ -15,16 +18,22 @@ namespace BeaverExpeditions
 
         [Serialize] public string Medicine { get; init; }
 
+        [Serialize] public string Book { get; init; }
+
         /// <summary>One for each title, from the first to the seventh.</summary>
         [Serialize] public ImmutableArray<string> Bundles { get; init; }
 
         [Serialize] public int FoodCapacity { get; init; }
+
+        [Serialize] public int TravelFoodCapacity { get; init; }
 
         [Serialize] public int WaterCapacity { get; init; }
 
         [Serialize] public int LetterCapacity { get; init; }
 
         [Serialize] public int MedicineCapacity { get; init; }
+
+        [Serialize] public int BookCapacity { get; init; }
 
         /// <summary>Of each kind of bundle.</summary>
         [Serialize] public int BundleCapacity { get; init; }

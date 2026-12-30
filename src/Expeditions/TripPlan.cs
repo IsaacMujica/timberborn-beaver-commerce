@@ -29,13 +29,27 @@ namespace BeaverExpeditions
         public int BestBundle { get; private set; } = 1;
         public bool Bold { get; private set; }
 
+        /// <summary>What the player chose, also while books are switched off.</summary>
+        public bool Book { get; private set; }
+
+        public bool TakesBook => Book && ExpeditionSettings.Books;
+
+        /// <summary>What the player chose, also while there is no travel food.</summary>
+        public bool TravelFood { get; private set; }
+
+        public bool TakesTravelFood => TravelFood && !string.IsNullOrEmpty(_spec.TravelFood);
+
         /// <summary>What the strength of those who would go adds to the packs. Never shown, and not saved.</summary>
         public double Strength { get; set; }
 
         public int Crew => RiverRules.CrewSize(Level);
 
         public int MostFoodDays(IReadOnlyList<int> titles) =>
-            (int)Math.Min(RiverRules.MostFoodDays(_way, Crew, Letters, Medicine, BundlesFor(titles), Strength), Math.Floor(_spec.FoodCapacity / (Crew * _way.FoodPerDay)));
+            (int)Math.Min(DaysThatFit(Crew, BundlesFor(titles)), Math.Floor((TakesTravelFood ? _spec.TravelFoodCapacity : _spec.FoodCapacity) / (Crew * _way.FoodPerDay)));
+
+        /// <summary>Most days of food in the packs of so many scouts, whatever the store holds.</summary>
+        public double DaysThatFit(int crew, IReadOnlyList<int> bundles) =>
+            RiverRules.MostFoodDays(_way, crew, Letters, Medicine, bundles, Strength, TakesBook ? Level : 0, TakesTravelFood);
 
         public int Food(int crew) => (int)Math.Ceiling(FoodDays * crew * _way.FoodPerDay - 1e-6);
 
@@ -64,6 +78,10 @@ namespace BeaverExpeditions
 
         public void ChangeOrder() => Bold = !Bold;
 
+        public void ChangeBook() => Book = !Book;
+
+        public void ChangeFoodKind() => TravelFood = !TravelFood;
+
         /// <summary>Nothing more than the store and the packs hold.</summary>
         public void Fit(IReadOnlyList<int> titles)
         {
@@ -73,7 +91,7 @@ namespace BeaverExpeditions
             FoodDays = Between(FoodDays, FewestFoodDays, MostFoodDays(titles));
         }
 
-        public List<int> Write() => new List<int> { Level, FoodDays, Letters, Bundles, Medicine, BestBundle, Bold ? 1 : 0 };
+        public List<int> Write() => new List<int> { Level, FoodDays, Letters, Bundles, Medicine, BestBundle, Bold ? 1 : 0, Book ? 1 : 0, TravelFood ? 1 : 0 };
 
         public void Read(IReadOnlyList<int> numbers)
         {
@@ -85,6 +103,8 @@ namespace BeaverExpeditions
             Medicine = numbers[4];
             BestBundle = numbers[5];
             Bold = numbers[6] > 0;
+            Book = numbers.Count > 7 && numbers[7] > 0; // since version 0.9
+            TravelFood = numbers.Count > 8 && numbers[8] > 0; // since version 0.10
         }
 
         private static int Between(int value, int least, int most) => Math.Max(least, Math.Min(most, value));

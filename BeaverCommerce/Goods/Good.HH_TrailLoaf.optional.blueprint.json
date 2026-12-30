@@ -1,0 +1,40 @@
+{
+  "RecipeSpec": {
+    "Id": "BeaverCommerce.Lanternreach.HH_TrailLoaf.Folktails",
+    "BackwardCompatibleIds": [],
+    "DisplayLocKey": "BeaverCommerce.Lanternreach.HH_TrailLoaf.Folktails.Display",
+    "CycleDurationInHours": 40.0,
+    "Ingredients": [
+      {
+        "Id": "HH_TrailLoaf",
+        "Amount": 667
+      },
+      {
+        "Id": "Log",
+        "Amount": 20
+      }
+    ],
+    "Products": [
+      {
+        "Id": "BotChassis",
+        "Amount": 23
+      }
+    ],
+    "ProducedSciencePoints": 0,
+    "Fuel": "",
+    "CyclesFuelLasts": 0,
+    "FuelCapacity": 0,
+    "CyclesCapacity": 1,
+    "Icon": "Sprites/Goods/BotChassisIcon"
+  },
+  "CommerceFlightSpec": {
+    "Town": "Lanternreach",
+    "Sends": "HH_TrailLoaf",
+    "FlightHours": 72.0,
+    "Flights": 5,
+    "FullPayment": 29,
+    "IsProject": false,
+    "Science": 0,
+    "CountsAs": 0
+  }
+}

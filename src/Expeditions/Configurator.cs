@@ -31,6 +31,7 @@ namespace BeaverExpeditions
             Bind<RiverLog>().AsSingleton();
             Bind<RiverTexts>().AsSingleton();
             Bind<MapWindow>().AsSingleton();
+            Bind<RiverOnMaps>().AsSingleton();
             Bind<ScoutRecord>().AsTransient();
             Bind<ScoutPost>().AsTransient();
             Bind<ScoutTripWorkplaceBehavior>().AsTransient();

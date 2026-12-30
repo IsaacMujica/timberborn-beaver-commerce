@@ -70,6 +70,18 @@ namespace BeaverExpeditions
         /// <summary>What the town pays of a road when a city lends the rest.</summary>
         public const double OwnShare = .3;
 
+        /// <summary>How much more travel food fits into the packs than bread or corn rations.</summary>
+        public const double TravelFoodFits = 1.1;
+
+        /// <summary>From this trip on a book needs as much room as a day of food. Before, only that of one good.</summary>
+        public const int LongTrips = 4;
+
+        /// <summary>What those who learned while the book was whole get on top, at home.</summary>
+        public const double BookPoints = .1;
+
+        /// <summary>On a trip to the last part without a book: the share of what they would find there that stays hidden. Its city always does.</summary>
+        public const double HiddenWithoutBook = .5;
+
         private const double PointsScale = 1.45;
         private const double LeastPrice = .4;
         private const double ShiftPower = .62;
@@ -92,6 +104,8 @@ namespace BeaverExpeditions
         private static readonly Dictionary<string, double> IronTeethHours = new Dictionary<string, double> { ["Plank"] = 2.25, ["Gear"] = 5.25, ["MetalBlock"] = 8.2 };
         private static readonly double[] CarefulChances = { 6, 23, 41, 21, 9 };
         private static readonly double[] BoldChances = { 18, 20, 19, 22, 21 };
+        private static readonly double[] SignChances = { 0, 0, 0, 0, .15, .25, .35, .5 };
+        private static readonly double[] HarderWithoutBook = { 0, 0, 0, 0, 0, .1, .2, .6 };
         private static readonly double[] EventPoints = { 2, 1.2, .8, 1, 1.2 };
 
         public static int CrewSize(int level) => CrewSizes[level];
@@ -123,11 +137,20 @@ namespace BeaverExpeditions
             return PointsScale * part * EventPoints[result] * boost;
         }
 
-        /// <summary>Most days of food that fit beside the letters and bundles.</summary>
-        public static double MostFoodDays(FactionWay way, int crew, int letters, int medicine, IReadOnlyList<int> bundles, double strength = 0)
+        /// <summary>The chance that the old signs near an event lead a team with a book, worn or not, to one more place.</summary>
+        public static double SignChance(int tripLevel) => SignChances[tripLevel];
+
+        /// <summary>How much harder every event of a trip is for a team without a book.</summary>
+        public static double Harder(int tripLevel) => HarderWithoutBook[tripLevel];
+
+        /// <summary>Most days of food that fit beside the letters and bundles, and beside a book for a trip of this level, or 0 without one.
+        /// Travel food takes less room.</summary>
+        public static double MostFoodDays(FactionWay way, int crew, int letters, int medicine, IReadOnlyList<int> bundles, double strength = 0, int bookLevel = 0,
+            bool travelFood = false)
         {
             var room = crew * (PackRoom + (bundles.Any(title => title >= FrameBundle) ? FrameRoom : 0)) * (1 + strength);
-            return Math.Max(2, Math.Floor((room - letters - medicine - bundles.Count) / (way.FoodPerDay * crew)));
+            var (goods, days) = bookLevel == 0 ? (0, 0) : bookLevel < LongTrips ? (1, 0) : (0, 1);
+            return Math.Max(2, Math.Floor((room - letters - medicine - bundles.Count - goods) * (travelFood ? TravelFoodFits : 1) / (way.FoodPerDay * crew)) - days);
         }
 
         /// <summary>Who gets a bundle: the scouts with the highest titles, each the best one up to its own title.</summary>
@@ -196,10 +219,11 @@ namespace BeaverExpeditions
         public static double Danger(int part, int tripLevel) => (part + 2.0 * Math.Max(part, tripLevel)) / 3;
 
         /// <summary>The chances of very good, good, medium, bad and very bad. Nature is what this event rewards in this game: -1 careful, 1 bold.</summary>
-        public static double[] Chances(TeamState team, int part, int tripLevel, int helpingTitle, bool bold, double nature)
+        public static double[] Chances(TeamState team, int part, int tripLevel, int helpingTitle, bool bold, double nature, double harder = 0)
         {
             var ready = Readiness(team, Danger(part, tripLevel), helpingTitle);
             var shift = bold ? 1.7 * ready + .42 * nature - .1 : .6 * ready - .42 * nature + .05 - .75 * Math.Max(0, -Supplies(team)) * .24 * 2;
+            shift -= harder;
             var weights = (bold ? BoldChances : CarefulChances).Select((chance, index) => chance * Math.Exp(ShiftPower * shift * (2 - index))).ToArray();
             var sum = weights.Sum();
             return weights.Select(weight => weight / sum).ToArray();

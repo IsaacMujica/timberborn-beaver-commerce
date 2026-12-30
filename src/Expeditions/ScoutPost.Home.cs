@@ -30,7 +30,7 @@ namespace BeaverExpeditions
                     break;
                 case TripEvent.Resolved:
                     var news = Trip.Untold[Trip.Untold.Count - 1];
-                    Log($"event {_log.EventId(news.Event)}, choice {news.Choice + 1}, result {news.Result + 1} of 5, nature {N(_log.Nature(news.Event))}, chances " +
+                    Log($"event {_log.EventId(news.Event)}, choice {news.Choice + 1}, result {news.Result + 1} of 5{(news.BookHelped ? " thanks to the book" : string.Empty)}, nature {N(_log.Nature(news.Event))}, chances " +
                         string.Join("/", Trip.ChancesOf(news, news.Choice).Select(chance => Math.Round(chance * 100))));
                     break;
                 case TripEvent.HelpCame:
@@ -60,10 +60,13 @@ namespace BeaverExpeditions
             if (Trip.WasRescued) LoseHalf();
             ReadNews();
             WriteRecords(Trip.Scouts.Where(scout => scout.Place == ScoutPlace.Home));
-            Unpack(Spec.Food, Trip.Food);
+            var travelFood = HasTravelFood ? Math.Min(Trip.TravelFood, Trip.Food) : 0; // the mod that made it may be gone
+            if (travelFood > 0) Unpack(Spec.TravelFood, travelFood);
+            Unpack(Spec.Food, Trip.Food - travelFood);
             Unpack(Spec.Water, Trip.Water);
             Unpack(Spec.Letter, Trip.Letters);
             Unpack(Spec.Medicine, Trip.Medicine);
+            if (Trip.Book == TripBook.Whole) Unpack(Spec.Book, 1);
             var worn = 0;
             foreach (var title in Trip.Bundles)
             {
@@ -74,7 +77,7 @@ namespace BeaverExpeditions
             foreach (var find in Trip.Finds) Bring(find.Key, Mathf.RoundToInt((float)find.Value));
             _log.CountTrip(Number);
             Notify(Trip.WasRescued ? "CameHomeRescued" : "CameHome");
-            Log($"home after {N(Now - Trip.LeftOn)} days with {string.Join(", ", Trip.Finds.Select(find => find.Key + N(find.Value)))}, {worn} bundles worn out, rescued {Trip.WasRescued}");
+            Log($"home after {N(Now - Trip.LeftOn)} days with {string.Join(", ", Trip.Finds.Select(find => find.Key + N(find.Value)))}, {worn} bundles worn out, book {Trip.Book}, rescued {Trip.WasRescued}");
             SearchOrEnd();
         }
 
@@ -149,6 +152,7 @@ namespace BeaverExpeditions
             foreach (var scout in scouts.Where(scout => scout.Beaver && scout.Beaver.Alive).ToList())
             {
                 var record = Record(scout.Beaver);
+                Trip.LearnFromBook(scout);
                 record.AddTrip(scout.Points, (float)Math.Max(0, Now - Trip.LeftOn), Trip.Level);
                 _log.Remember(scout.Beaver.FirstName, record);
             }
@@ -165,6 +169,7 @@ namespace BeaverExpeditions
                 var beaver = scout.Beaver;
                 var why = scout.Fate != Fate.None ? scout.Fate.ToString() : beaver.GetComponent<Mortal>().ShouldDiePublicly ? "Illness" : "OldAge";
                 Log($"{beaver.FirstName} dies on the trip: {why}");
+                WriteRecords(new[] { scout }); // the family book tells of the last trip too, also of a newcomer
                 Life.DieAway(beaver, string.Format(CultureInfo.InvariantCulture, _loc.T("BeaverExpeditions.Fate." + why), beaver.FirstName));
                 Lose(beaver);
             }

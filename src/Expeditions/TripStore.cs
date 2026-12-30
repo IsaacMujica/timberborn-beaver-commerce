@@ -34,12 +34,12 @@ namespace BeaverExpeditions
             saver.Set(TimesKey, new[]
             {
                 trip.Time, trip.GatheringSince, trip.LeftOn, trip.Position, trip.HeldUntil, trip.Ahead, trip.NextDay, trip.NextNight, trip.DecideAt, trip.LastLetter, trip.HungrySince,
-                trip.StrandedSince, trip.HelpArrives, trip.MostDays, trip.Gifts.Strength, trip.Gifts.Stamina, trip.Gifts.Intelligence
+                trip.StrandedSince, trip.HelpArrives, trip.MostDays, trip.Gifts.Strength, trip.Gifts.Stamina, trip.Gifts.Intelligence, trip.TurnedOn
             }.Select(time => (float)time).ToList());
             saver.Set(CountsKey, new List<int>
             {
                 trip.Food, trip.Water, trip.Letters, trip.Medicine, trip.DaysThere, trip.EventsMet, trip.Answer, trip.Price, trip.SupplyPart, trip.LostPart, trip.SupplyToGoOn ? 1 : 0,
-                trip.WasRescued ? 1 : 0, trip.IsRescue ? 1 : 0
+                trip.WasRescued ? 1 : 0, trip.IsRescue ? 1 : 0, (int)trip.Book, trip.TravelFood
             });
             saver.Set(BundlesKey, trip.Bundles);
             saver.Set(NewsKey, trip.Untold.Select(news => Text(news, log)).ToList());
@@ -54,7 +54,7 @@ namespace BeaverExpeditions
             {
                 var scout = scouts[index];
                 saver.Set(BeaverKey(index), scout.Beaver, references.Of<Character>());
-                saver.Set(FactsKey(index), new List<float> { (float)scout.Points, (int)scout.Place, (float)scout.Until, scout.Hurt ? 1 : 0, scout.Ready ? 1 : 0, (float)scout.PointsBefore, (float)scout.HurtSince, (int)scout.Fate });
+                saver.Set(FactsKey(index), new List<float> { (float)scout.Points, (int)scout.Place, (float)scout.Until, scout.Hurt ? 1 : 0, scout.Ready ? 1 : 0, (float)scout.PointsBefore, (float)scout.HurtSince, (int)scout.Fate, (float)scout.PointsWithBook });
             }
         }
 
@@ -81,6 +81,7 @@ namespace BeaverExpeditions
             trip.HelpArrives = times[12];
             trip.MostDays = times[13];
             if (times.Count > 16) trip.Gifts = new TeamGifts(times[14], times[15], times[16]); // since version 0.7
+            trip.TurnedOn = times.Count > 17 ? times[17] : trip.State == TripState.WayHome ? trip.Time : 0; // since version 0.8
             var counts = loader.Get(CountsKey);
             trip.Food = counts[0];
             trip.Water = counts[1];
@@ -95,6 +96,8 @@ namespace BeaverExpeditions
             trip.SupplyToGoOn = counts[10] > 0;
             trip.WasRescued = counts[11] > 0;
             trip.IsRescue = counts[12] > 0;
+            if (counts.Count > 13) trip.Book = (TripBook)counts[13]; // since version 0.9
+            if (counts.Count > 14) trip.TravelFood = counts[14]; // since version 0.10
             trip.Bundles.AddRange(loader.Get(BundlesKey));
             foreach (var text in loader.Get(NewsKey))
             {
@@ -118,7 +121,8 @@ namespace BeaverExpeditions
                 var facts = loader.Get(FactsKey(index));
                 trip.Add(new Scout<Character>(beaver, facts[0])
                 {
-                    Place = (ScoutPlace)(int)facts[1], Until = facts[2], Hurt = facts[3] > 0, Ready = facts[4] > 0, PointsBefore = facts[5], HurtSince = facts[6], Fate = (Fate)(int)facts[7]
+                    Place = (ScoutPlace)(int)facts[1], Until = facts[2], Hurt = facts[3] > 0, Ready = facts[4] > 0, PointsBefore = facts[5], HurtSince = facts[6], Fate = (Fate)(int)facts[7],
+                    PointsWithBook = facts.Count > 8 ? facts[8] : 0
                 });
             }
 
@@ -126,7 +130,7 @@ namespace BeaverExpeditions
         }
 
         private static string Text(News news, RiverLog log) => string.Join("|", log.EventId(news.Event), news.Choice, news.Result, news.Person, news.Weather,
-            news.Roll.ToString("R", CultureInfo.InvariantCulture));
+            news.Roll.ToString("R", CultureInfo.InvariantCulture), news.BookHelped ? 1 : 0);
 
         private static bool TryRead(string text, RiverLog log, out News news)
         {
@@ -138,20 +142,20 @@ namespace BeaverExpeditions
             {
                 Event = theEvent, Choice = int.Parse(parts[1], CultureInfo.InvariantCulture), Result = int.Parse(parts[2], CultureInfo.InvariantCulture),
                 Person = person < log.Book.People.Count ? person : -1, Weather = int.Parse(parts[4], CultureInfo.InvariantCulture),
-                Roll = double.Parse(parts[5], CultureInfo.InvariantCulture)
+                Roll = double.Parse(parts[5], CultureInfo.InvariantCulture), BookHelped = parts.Length > 6 && parts[6] == "1"
             };
             return true;
         }
 
         private static List<float> Numbers(Report report) => new List<float>
         {
-            (float)report.Day, (float)report.DaysHome, (float)report.SupplyDays, (float)report.Position, report.Letters, report.Hurt, report.Scouts, report.Missing
+            (float)report.Day, (float)report.DaysHome, (float)report.SupplyDays, (float)report.Position, report.Letters, report.Hurt, report.Scouts, report.Missing, report.BookIsWhole ? 1 : 0
         };
 
         private static Report ReadReport(List<float> numbers) => new Report
         {
             Day = numbers[0], DaysHome = numbers[1], SupplyDays = numbers[2], Position = numbers[3], Letters = (int)numbers[4], Hurt = (int)numbers[5], Scouts = (int)numbers[6],
-            Missing = (int)numbers[7]
+            Missing = (int)numbers[7], BookIsWhole = numbers.Count > 8 && numbers[8] > 0
         };
 
         private static PropertyKey<Character> BeaverKey(int index) => new PropertyKey<Character>("Scout" + index);

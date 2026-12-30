@@ -17,12 +17,16 @@ namespace BeaverExpeditions
         /// <summary>More than three teams may travel at the same time.</summary>
         public static bool ManyTeams { get; private set; }
 
-        public static void Set(bool enabled, int pricePercent, bool nobodyDies, bool manyTeams)
+        /// <summary>Teams may take a book, and far trips are harder without one.</summary>
+        public static bool Books { get; private set; } = true;
+
+        public static void Set(bool enabled, int pricePercent, bool nobodyDies, bool manyTeams, bool books)
         {
             Enabled = enabled;
             PricePercent = pricePercent;
             NobodyDies = nobodyDies;
             ManyTeams = manyTeams;
+            Books = books;
         }
 
         internal static int Price(int price) => (int)Math.Round(price * PricePercent / 100.0);

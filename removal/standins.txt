@@ -5,6 +5,7 @@ good:HealerBundle
 good:SurveyBundle
 good:BridgeBundle
 good:RiverBundle
+good:FieldManual
 LanternDock.Folktails=Grill.Folktails
 CommerceFirstCart.Folktails=BeaverStatue.Folktails
 CommerceTreeRoad.Folktails=FarmerMonument.Folktails

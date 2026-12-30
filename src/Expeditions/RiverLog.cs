@@ -22,6 +22,7 @@ namespace BeaverExpeditions
 
         public int Choice { get; set; }
         public int Result { get; set; }
+        public bool BookHelped { get; set; }
         public int Place { get; set; } = -1;
 
         /// <summary>News from the camp at this place, or -1.</summary>
@@ -205,7 +206,7 @@ namespace BeaverExpeditions
 
         public void WriteCampNews(int news, int place) => Write(new JournalEntry { Day = _time.DayNumber, CampNews = news, Place = place });
 
-        public void Write(News news) => Write(new JournalEntry { Day = _time.DayNumber, Event = news.Event, Choice = news.Choice, Result = news.Result });
+        public void Write(News news) => Write(new JournalEntry { Day = _time.DayNumber, Event = news.Event, Choice = news.Choice, Result = news.Result, BookHelped = news.BookHelped });
 
         public void WritePlace(int place) => Write(new JournalEntry { Day = _time.DayNumber, Place = place });
 
@@ -292,7 +293,7 @@ namespace BeaverExpeditions
         private string Text(JournalEntry entry)
         {
             if (entry.CampNews >= 0) return $"{entry.Day}|{PlaceId(entry.Place)}|{entry.CampNews}";
-            return entry.Event < 0 ? $"{entry.Day}|{PlaceId(entry.Place)}" : $"{entry.Day}|{EventId(entry.Event)}|{entry.Choice}|{entry.Result}";
+            return entry.Event < 0 ? $"{entry.Day}|{PlaceId(entry.Place)}" : $"{entry.Day}|{EventId(entry.Event)}|{entry.Choice}|{entry.Result}{(entry.BookHelped ? "|1" : string.Empty)}";
         }
 
         private TeamRecord Team(int number)
@@ -312,9 +313,9 @@ namespace BeaverExpeditions
             var parts = line.Split('|');
             if (parts.Length == 2 && TryFindPlace(parts[1], out var place)) Journal.Add(new JournalEntry { Day = int.Parse(parts[0]), Place = place });
             if (parts.Length == 3 && TryFindPlace(parts[1], out var camp)) Journal.Add(new JournalEntry { Day = int.Parse(parts[0]), Place = camp, CampNews = int.Parse(parts[2]) });
-            if (parts.Length == 4 && TryFindEvent(parts[1], out var theEvent))
+            if (parts.Length >= 4 && TryFindEvent(parts[1], out var theEvent))
             {
-                Journal.Add(new JournalEntry { Day = int.Parse(parts[0]), Event = theEvent, Choice = int.Parse(parts[2]), Result = int.Parse(parts[3]) });
+                Journal.Add(new JournalEntry { Day = int.Parse(parts[0]), Event = theEvent, Choice = int.Parse(parts[2]), Result = int.Parse(parts[3]), BookHelped = parts.Length > 4 });
             }
         }
 

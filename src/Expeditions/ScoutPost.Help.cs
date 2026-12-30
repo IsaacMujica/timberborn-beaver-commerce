@@ -70,7 +70,7 @@ namespace BeaverExpeditions
             var crew = Math.Min(Expedition<Character>.RescueTeam, BestCrew(Expedition<Character>.RescueTeam).Count);
             if (Trip.IsRunning || crew < FewestHelpers || !ExpeditionSettings.Enabled) return false;
             var days = HelpDays(part);
-            return Stock(Spec.Food) >= Math.Floor(crew * days * Way.FoodPerDay) && Stock(Spec.Water) >= Math.Floor(crew * days * RiverRules.WaterPerDay);
+            return Stock(Spec.Food) + (HasTravelFood ? Stock(Spec.TravelFood) : 0) >= Math.Floor(crew * days * Way.FoodPerDay) && Stock(Spec.Water) >= Math.Floor(crew * days * RiverRules.WaterPerDay);
         }
 
         private double HelpDays(int part) => RiverRules.DaysBetween(Way, 0, part, _log.Known, _log.HasRoad);
@@ -87,9 +87,12 @@ namespace BeaverExpeditions
         private Packs HelpPacks(int crew)
         {
             var days = HelpDays(Trip.Level) + 1;
+            var food = (int)Math.Ceiling(crew * days * Way.FoodPerDay);
+            var usual = Pack(Spec.Food, food);
+            var travelFood = HasTravelFood ? Pack(Spec.TravelFood, food - usual) : 0;
             return new Packs
             {
-                Food = Pack(Spec.Food, (int)Math.Ceiling(crew * days * Way.FoodPerDay)), Water = Pack(Spec.Water, (int)Math.Ceiling(crew * days * RiverRules.WaterPerDay)),
+                Food = usual + travelFood, TravelFood = travelFood, Water = Pack(Spec.Water, (int)Math.Ceiling(crew * days * RiverRules.WaterPerDay)),
                 Medicine = Pack(Spec.Medicine, 2)
             };
         }

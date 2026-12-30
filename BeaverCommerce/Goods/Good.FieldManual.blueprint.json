@@ -1,0 +1,25 @@
+{
+  "GoodSpec": {
+    "Id": "FieldManual",
+    "BackwardCompatibleIds": [],
+    "ConsumptionEffects": [],
+    "GoodType": "Box",
+    "StockpileVisualization": "Box",
+    "VisibleContainer": "Box",
+    "ContainerColor": {
+      "r": 0.2,
+      "g": 0.42,
+      "b": 0.46,
+      "a": 1.0
+    },
+    "ContainerMaterial": "",
+    "CarryingAnimation": "CarryInHands",
+    "Weight": 1,
+    "GoodGroupId": "Materials",
+    "GoodOrder": 5307,
+    "Icon": "Sprites/BeaverExpeditions/FieldManualIcon",
+    "ForceImport": false,
+    "DisplayNameLocKey": "Good.FieldManual.DisplayName",
+    "PluralDisplayNameLocKey": "Good.FieldManual.PluralDisplayName"
+  }
+}

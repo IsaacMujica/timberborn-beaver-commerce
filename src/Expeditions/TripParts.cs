@@ -21,6 +21,9 @@ namespace BeaverExpeditions
     /// <summary>What the player should think about, from the letters alone.</summary>
     public enum Advice { None, NoPaper, SupplyOrCallHome, Rescue }
 
+    /// <summary>The book of a team. Trips that left before version 0.9, rescues, and trips without that setting know neither books nor drawn maps.</summary>
+    public enum TripBook { OldRules, None, Whole, Worn }
+
     /// <summary>One beaver of the team.</summary>
     public sealed class Scout<T>
     {
@@ -36,6 +39,10 @@ namespace BeaverExpeditions
         public double Points { get; set; }
 
         public double PointsBefore { get; set; }
+
+        /// <summary>What it learned on this trip while the book was whole.</summary>
+        public double PointsWithBook { get; set; }
+
         public int Title => RiverRules.Title(Points);
         public ScoutPlace Place { get; set; }
 
@@ -71,6 +78,9 @@ namespace BeaverExpeditions
 
         /// <summary>From 0 to 1, made when the event began.</summary>
         public double Roll { get; set; }
+
+        /// <summary>It would have been worse without the book, which is worn out now.</summary>
+        public bool BookHelped { get; set; }
     }
 
     /// <summary>How the team was when the last letter was written. The player never knows more than this.</summary>
@@ -84,12 +94,17 @@ namespace BeaverExpeditions
         public int Hurt { get; set; }
         public int Scouts { get; set; }
         public int Missing { get; set; }
+        public bool BookIsWhole { get; set; }
     }
 
     /// <summary>What the team takes along.</summary>
     public sealed class Packs
     {
         public int Food { get; set; }
+
+        /// <summary>How much of the food is travel food.</summary>
+        public int TravelFood { get; set; }
+
         public int Water { get; set; }
         public int Letters { get; set; }
         public int Medicine { get; set; }
@@ -99,6 +114,7 @@ namespace BeaverExpeditions
         public double MostDays { get; set; } = 99;
 
         public int Price { get; set; }
+        public TripBook Book { get; set; }
         public TeamGifts Gifts { get; set; }
     }
 

@@ -352,6 +352,8 @@
     "Water": "Water",
     "Letter": "Plank",
     "Medicine": "Extract",
+    "Book": "FieldManual",
+    "TravelFood": "",
     "Bundles": [
       "TrailBundle",
       "CampBundle",
@@ -362,9 +364,11 @@
       "RiverBundle"
     ],
     "FoodCapacity": 220,
+    "TravelFoodCapacity": 242,
     "WaterCapacity": 260,
     "LetterCapacity": 9,
     "MedicineCapacity": 6,
+    "BookCapacity": 1,
     "BundleCapacity": 8,
     "IronTeeth": true,
     "TestButtons": false

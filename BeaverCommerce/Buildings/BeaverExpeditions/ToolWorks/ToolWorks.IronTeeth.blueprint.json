@@ -308,7 +308,8 @@
       "HealerBundle.IronTeeth",
       "SurveyBundle.IronTeeth",
       "BridgeBundle.IronTeeth",
-      "RiverBundle.IronTeeth"
+      "RiverBundle.IronTeeth",
+      "FieldManual.IronTeeth"
     ]
   },
   "WorkplaceIlluminatorSpec": {},

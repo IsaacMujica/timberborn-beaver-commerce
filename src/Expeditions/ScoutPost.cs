@@ -81,6 +81,9 @@ namespace BeaverExpeditions
 
         public FactionWay Way => Spec.IronTeeth ? FactionWay.IronTeeth : FactionWay.Folktails;
 
+        /// <summary>Another mod makes food for the way.</summary>
+        public bool HasTravelFood => !string.IsNullOrEmpty(Spec.TravelFood);
+
         public float Now => _time.PartialDayNumber;
 
         public void Awake()
@@ -149,7 +152,7 @@ namespace BeaverExpeditions
             var bundles = Plan.BundlesFor(titles);
             var price = RiverRules.Price(new Packing
             {
-                Level = Plan.Level, Titles = titles, FoodDays = Plan.FoodDays, MostFoodDays = RiverRules.MostFoodDays(Way, Plan.Crew, Plan.Letters, Plan.Medicine, bundles, Plan.Strength),
+                Level = Plan.Level, Titles = titles, FoodDays = Plan.FoodDays, MostFoodDays = Plan.DaysThatFit(Plan.Crew, bundles),
                 Letters = Plan.Letters, Medicine = Plan.Medicine, Bundles = bundles, WayDays = DaysOfWay
             });
             return ExpeditionSettings.Price(price);
@@ -160,8 +163,10 @@ namespace BeaverExpeditions
         {
             var supplies = new Dictionary<string, int>
             {
-                [Spec.Food] = Plan.Food(Plan.Crew), [Spec.Water] = Plan.Water(Plan.Crew), [Spec.Letter] = Plan.Letters, [Spec.Medicine] = Plan.Medicine
+                [Spec.Food] = Plan.TakesTravelFood ? 0 : Plan.Food(Plan.Crew), [Spec.Water] = Plan.Water(Plan.Crew), [Spec.Letter] = Plan.Letters, [Spec.Medicine] = Plan.Medicine,
+                [Spec.Book] = Plan.TakesBook ? 1 : 0
             };
+            if (HasTravelFood) supplies[Spec.TravelFood] = Plan.TakesTravelFood ? Plan.Food(Plan.Crew) : 0;
             foreach (var bundle in Spec.Bundles) supplies[bundle] = 0;
             foreach (var title in Plan.BundlesFor(titles)) supplies[Spec.Bundles[title - 1]]++;
             return supplies;
@@ -212,6 +217,7 @@ namespace BeaverExpeditions
             if (++_ticks % TicksBetweenLooks == 0) WantSupplies(); // titles change, workers come and go
             if (!Trip.IsRunning) return;
             Trip.NobodyDies = ExpeditionSettings.NobodyDies;
+            Trip.BooksOff = !ExpeditionSettings.Books;
             if (!ExpeditionSettings.Enabled && (Trip.State == TripState.Gathering || Trip.State == TripState.Out)) CallHome();
             foreach (var scout in Trip.Scouts.Where(scout => !scout.Beaver || !scout.Beaver.Alive).ToList()) Lose(scout.Beaver);
             foreach (var what in Trip.Update(Now)) Handle(what);
@@ -229,7 +235,8 @@ namespace BeaverExpeditions
                 return;
             }
 
-            Trip.Food -= _needs.Eat(beaver, Spec.Food, Trip.Food, Way.FoodPerDay);
+            var food = Trip.TravelFood > 0 && HasTravelFood ? Spec.TravelFood : Spec.Food;
+            Trip.Food -= _needs.Eat(beaver, food, Trip.Food, Way.FoodPerDay);
             Trip.Water -= _needs.Eat(beaver, Spec.Water, Trip.Water, RiverRules.WaterPerDay);
             _needs.Sleep(beaver);
         }
@@ -298,18 +305,20 @@ namespace BeaverExpeditions
             packs.Gifts = _births.Of(Trip.Scouts.Where(scout => scout.Ready).Select(scout => (BaseComponent)scout.Beaver));
             Trip.Leave(Now, packs);
             if (Trip.IsRescue) HelpLeaves();
-            Log($"left for part {Trip.Level} with {Trip.Scouts.Count} scouts, {Trip.Food} food, {Trip.Water} water, {Trip.Letters} letters, {Trip.Medicine} medicine, bundles " +
-                $"{string.Join(",", Trip.Bundles)}, price {price}");
+            Log($"left for part {Trip.Level} with {Trip.Scouts.Count} scouts, {Trip.Food} food ({Trip.TravelFood} for the way), {Trip.Water} water, {Trip.Letters} letters, {Trip.Medicine} medicine, bundles " +
+                $"{string.Join(",", Trip.Bundles)}, book {Trip.Book}, price {price}");
         }
 
         private Packs TripPacks(IReadOnlyList<int> titles)
         {
             var bundles = Plan.BundlesFor(titles);
+            var travelFood = Plan.TakesTravelFood ? Pack(Spec.TravelFood, Plan.Food(titles.Count)) : 0;
             return new Packs
             {
-                Food = Pack(Spec.Food, Plan.Food(titles.Count)), Water = Pack(Spec.Water, Plan.Water(titles.Count)), Letters = Pack(Spec.Letter, Plan.Letters),
+                Food = travelFood > 0 ? travelFood : Pack(Spec.Food, Plan.Food(titles.Count)), TravelFood = travelFood, Water = Pack(Spec.Water, Plan.Water(titles.Count)), Letters = Pack(Spec.Letter, Plan.Letters),
                 Medicine = Pack(Spec.Medicine, Plan.Medicine), Bundles = bundles.Where(title => Pack(Spec.Bundles[title - 1], 1) > 0).ToList(),
-                MostDays = RiverRules.MostFoodDays(Way, titles.Count, Plan.Letters, Plan.Medicine, bundles, Plan.Strength)
+                MostDays = Plan.DaysThatFit(titles.Count, bundles),
+                Book = !ExpeditionSettings.Books ? TripBook.OldRules : Plan.TakesBook && Pack(Spec.Book, 1) > 0 ? TripBook.Whole : TripBook.None
             };
         }
 

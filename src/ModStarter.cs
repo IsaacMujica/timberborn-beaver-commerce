@@ -33,7 +33,7 @@ namespace BeaverCommerce
             Bind<TradeDock>().AsTransient();
             Bind<VehicleMover>().AsTransient();
             MultiBind<IToolLocker>().ToExisting<GiftLocker>();
-            MultiBind<IBlueprintModifierProvider>().To<HarvestLink>().AsSingleton();
+            MultiBind<IBlueprintModifierProvider>().To<PartnerLinks>().AsSingleton();
             MultiBind<TemplateModule>().ToProvider<Templates>().AsSingleton();
             MultiBind<EntityPanelModule>().ToProvider<Panels>().AsSingleton();
             OptionalModSettings.Install(Install);

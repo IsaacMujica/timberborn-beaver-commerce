@@ -9,6 +9,7 @@ namespace BeaverExpeditions
     {
         public const double AnswerDays = 3;
         private const int MostEvents = 9;
+        private const int BadResult = 3;
         private const int RunnerTitle = 2;
         private const int SurveyTitle = 5;
         private const double RunnerSpeed = 2;
@@ -69,7 +70,8 @@ namespace BeaverExpeditions
                 Titles = away.Select(scout => scout.Title).ToList(), SupplyDays = DaysOfSupplies(), DaysHome = DaysHome, Letters = Letters,
                 Bundles = Bundles, Hurt = Hurting, Known = _river.Known(theEvent.Part), HasMedicine = Medicine > 0
             };
-            return RiverRules.Chances(team, theEvent.Part, Level, theEvent.Choices[choice].HelpingTitle, choice == 1, _river.Nature(news.Event));
+            return RiverRules.Chances(team, theEvent.Part, Level, theEvent.Choices[choice].HelpingTitle, choice == 1, _river.Nature(news.Event),
+                BookNow == TripBook.None ? RiverRules.Harder(Level) : 0);
         }
 
         /// <summary>The player knows now what the last letter says, or what the team told at home.</summary>
@@ -82,7 +84,8 @@ namespace BeaverExpeditions
 
         private Report MakeReport() => new Report
         {
-            Day = Time, DaysHome = DaysHome, SupplyDays = DaysOfSupplies(), Position = Position, Letters = Letters, Hurt = Hurting, Scouts = Away, Missing = Missing
+            Day = Time, DaysHome = DaysHome, SupplyDays = DaysOfSupplies(), Position = Position, Letters = Letters, Hurt = Hurting, Scouts = Away, Missing = Missing,
+            BookIsWhole = Book == TripBook.Whole
         };
 
         private void MoveRunners(List<TripEvent> happened)
@@ -94,6 +97,7 @@ namespace BeaverExpeditions
                 {
                     scout.Place = ScoutPlace.Home;
                     if (Letter == LetterState.OnItsWay) Letter = LetterState.Unread;
+                    if (BookNow != TripBook.OldRules) DiscoverOne(); // on the map that they drew into the letter
                     happened.Add(TripEvent.LetterArrived); // the caller reads the report, then calls Tell
                 }
                 else
@@ -132,7 +136,7 @@ namespace BeaverExpeditions
             if (Letters == 0 || team.Count < FewestToLeave)
             {
                 happened.Add(TripEvent.DecidedAlone);
-                Resolve(Bold ? 1 : 0, happened);
+                Resolve(Bold && (Letters > 0 || BookNow == TripBook.OldRules) ? 1 : 0, happened); // without paper nobody at home would know, so they take care
                 return;
             }
 
@@ -154,11 +158,13 @@ namespace BeaverExpeditions
             var theEvent = _river.Event(news.Event);
             news.Choice = choice;
             news.Result = RiverRules.Result(ChancesOf(news, choice), news.Roll);
+            if (BookNow == TripBook.Whole && news.Result >= BadResult) LookItUp(news);
             CloseEvent();
             var best = BestTitle;
             var effects = theEvent.Choices[choice].Results[news.Result];
             foreach (var effect in effects) Apply(effect.Key, effect.Value, theEvent.Part);
             WoundMore(theEvent.Part, news.Result, choice == 1, effects);
+            if (BookNow >= TripBook.Whole && _river.Random() < RiverRules.SignChance(Level)) DiscoverOne();
             foreach (var scout in _scouts.Where(IsOnTheRoad))
             {
                 Learn(scout, RiverRules.PointsForEvent(theEvent.Part, news.Result, Level, best, scout.Title));
@@ -166,6 +172,14 @@ namespace BeaverExpeditions
 
             Untold.Add(news);
             happened.Add(TripEvent.Resolved);
+        }
+
+        /// <summary>The book knows what to do. It gets wet, torn or eaten on the way, and only the old signs in it stay readable.</summary>
+        private void LookItUp(News news)
+        {
+            news.Result--;
+            news.BookHelped = true;
+            Book = TripBook.Worn;
         }
 
         private void CloseEvent()

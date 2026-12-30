@@ -49,7 +49,7 @@ namespace BeaverExpeditions
             ? T("Journal.Camp", entry.Day, PlaceName(entry.Place), T($"Camp.{entry.CampNews + 1}.T"), T($"Camp.{entry.CampNews + 1}.S"))
             : entry.Event < 0
             ? T("Journal.Place", entry.Day, PlaceName(entry.Place), T("Place." + _log.PlaceId(entry.Place) + ".About"))
-            : T("Journal.Event", entry.Day, EventTitle(entry.Event), Choice(entry.Event, entry.Choice), Result(entry.Event, entry.Choice, entry.Result));
+            : T("Journal.Event", entry.Day, EventTitle(entry.Event), Choice(entry.Event, entry.Choice), Result(entry.Event, entry.Choice, entry.Result)) + (entry.BookHelped ? " " + T("Journal.Book") : string.Empty);
 
         public string PlaceName(int place) => T("Place." + _log.PlaceId(place) + ".Name");
 

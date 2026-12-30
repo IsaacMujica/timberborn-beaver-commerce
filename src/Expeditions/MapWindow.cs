@@ -30,6 +30,7 @@ namespace BeaverExpeditions
         private readonly WeatherService _weather;
         private readonly HazardousWeatherService _hazard;
         private readonly GameCycleService _cycle;
+        private DialogBox _open;
 
         public MapWindow(DialogBoxShower dialogs, ILoc loc, RiverLog log, RiverTexts texts, WeatherService weather, HazardousWeatherService hazard, GameCycleService cycle)
         {
@@ -42,16 +43,31 @@ namespace BeaverExpeditions
             _cycle = cycle;
         }
 
-        public void Show(FactionWay way)
+        /// <summary>Opens the river in Better Maps. Set only when that mod can show it.</summary>
+        public Action OnMaps { get; set; }
+
+        /// <summary>With a part, the page starts at it.</summary>
+        public void Show(FactionWay way, int part = 0)
         {
             var page = new ScrollView { style = { maxHeight = 600 } };
             Fill(page, way);
-            _dialogs.Create().SetMessage(_texts.T("Map")).AddContent(page).SetMaxWidth(Width).Show();
+            _open = _dialogs.Create().SetMessage(_texts.T("Map")).AddContent(page).SetMaxWidth(Width).Show();
+            var title = page.Q(PartName(part));
+            if (title != null) page.schedule.Execute(() => page.scrollOffset = new Vector2(0, title.layout.y)).StartingIn(50); // it has no place yet
         }
+
+        private void ShowOnMaps()
+        {
+            _open.Close();
+            OnMaps();
+        }
+
+        private static string PartName(int part) => "RiverPart" + part;
 
         private void Fill(VisualElement page, FactionWay way)
         {
             page.Clear();
+            if (OnMaps != null) page.Add(Look.Button(_texts.T("Map.Show"), ShowOnMaps));
             page.Add(Look.Line(_texts.T("Map.Totals", _log.Trips, _log.Found.Count, _log.Book.Places.Count, _log.Lost, _log.Keepsakes, _log.Trust)));
             if (_log.Rivers > 0) page.Add(Look.Line(_texts.T("Map.Rivers", _log.Rivers)));
             page.Add(Look.Line(Forecast()));
@@ -101,16 +117,17 @@ namespace BeaverExpeditions
             foreach (var team in _log.Teams.OrderByDescending(team => team.Value.Places)) page.Add(Look.Line(_texts.T("Best.Team", team.Key, team.Value.Trips, team.Value.Places, team.Value.Lost)));
         }
 
-        private static void AddTitle(VisualElement page, string text)
+        private static void AddTitle(VisualElement page, string text, string name = null)
         {
             var title = Look.Line(text, 18, true);
+            title.name = name;
             title.style.marginTop = 12;
             page.Add(title);
         }
 
         private void AddPart(VisualElement page, int part, FactionWay way)
         {
-            AddTitle(page, _texts.T("Part", part, _texts.T($"Part.{part}.Name")));
+            AddTitle(page, _texts.T("Part", part, _texts.T($"Part.{part}.Name")), PartName(part));
             var known = _log.Known(part);
             var road = _log.HasRoad(part);
             page.Add(Look.Line(_texts.T(road ? "Map.PartRoad" : "Map.Part", _texts.T($"Part.{part}.About"), RiverRules.Stretch(way, part, known, road), road ? way.RoadSpeed : 1 + way.KnownBoost * known)));
@@ -146,7 +163,7 @@ namespace BeaverExpeditions
             return tile;
         }
 
-        private string Camp(int part)
+        public string Camp(int part)
         {
             if (!_log.Camps.TryGetValue(part, out var visited)) return _texts.T("Map.NoCamp");
             var left = (_log.HasRoad(part) ? RiverRules.CampDaysWithRoad : RiverRules.CampDays) - (_log.Today - visited);

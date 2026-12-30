@@ -12,12 +12,14 @@ Beaver Commerce is a Timberborn mod for the time after your Wonder. Each launch 
 - Earn a town's trust and help it with a big project, for better prices and a monument as a gift.
 - Send teams of scouts up the river. Their letters ask you what to do.
 - Find camps and cities, build a road to them, and decide what happens at the source.
+- With Better Maps, watch your teams walk up the river on a live map in the corner of the screen.
 
 ## Requirements
 
 - Timberborn 1.1.2.9 or newer
 - [Package Beaver](https://steamcommunity.com/sharedfiles/filedetails/?id=3865357342) 0.8.2.0 or newer
 - Optional: [Mod Settings](https://steamcommunity.com/sharedfiles/filedetails/?id=3283831040) 1.1.1 or newer, to change the settings
+- Optional: [Better Maps](https://steamcommunity.com/sharedfiles/filedetails/?id=3863623641) 0.3 or newer, for the live map of the river
 
 ## Trade
 
@@ -65,12 +67,17 @@ Seven cities stand along the river, one in each part. Scouts have to find them. 
 | Tube Road Station | Iron Teeth | 3 × 3 × 3 |  |  |  | 40 treated planks, 30 metal parts, 40 metal blocks | 1,000 |
 
 ### A trip
-Three to eight scouts leave from the Scout Burrow or Survey Tube, up to three teams at a time. You pack food, water, medicine, bundles and paper or planks for letters, and pay with science. On the way they write letters. There are 301 of them, each with two answers. What you packed, who leads and what you answer change how it goes. Scouts can get hurt or die, and another team can go out to rescue them.
+Three to eight scouts leave from the Scout Burrow or Survey Tube, up to three teams at a time. You pack food, water, medicine, bundles, one book if you like, and paper or planks for letters, and pay with science. On the way they write letters. There are 301 of them, each with two answers. What you packed, who leads and what you answer change how it goes. Scouts can get hurt or die, and another team can go out to rescue them.
 
 ![A letter from the scouts, with two answers](pictures/3-letter.jpg)
 
+### Books
+A team can take one book: Folktails a paper book, Iron Teeth a field manual that their Tool Works makes from a plank in two hours. The first time something ends badly or very badly, the book makes it one step better, and is worn out then. It also helps to read the old signs on the way, and while it is whole the scouts learn a tenth more.
+
+Trips to parts 5, 6 and 7 are harder without a book, a little for part 5 and much for part 7. Without one nobody finds the last city. The panel says so before a team leaves. Teams that were already away when you updated from 0.7 keep the old rules.
+
 ### The river
-It has seven parts, from Home Bend to The Source, with twelve places in each. What your scouts find stays on the map. A camp goes quiet when nobody comes by for 15 days, or 30 with a road. The Rope Road Station makes the way 2.5 times as fast, the Tube Road Station 4 times.
+It has seven parts, from Home Bend to The Source, with twelve places in each. What your scouts find stays on the map, and every letter carries a drawn map with one more place. A team that has no paper left is always careful. A camp goes quiet when nobody comes by for 15 days, or 30 with a road. The Rope Road Station makes the way 2.5 times as fast, the Tube Road Station 4 times.
 
 ![The river map](pictures/4-river-map.jpg)
 
@@ -97,6 +104,10 @@ A contract is a recipe of the dock with a `CommerceFlightSpec`. The game's own w
 
 The rules of the river are in [RiverRules.cs](src/Expeditions/RiverRules.cs), without any game systems. The letters are in [River.txt](src/Expeditions/River.txt).
 
+The live map is drawn in [RiverChart.cs](src/Expeditions/RiverChart.cs) and handed to Better Maps by [RiverOnMaps.cs](src/Expeditions/RiverOnMaps.cs). It shows a team where its last letter puts it, never more than your town knows. Without Better Maps none of that code runs.
+
+Offers for goods of other mods are optional blueprint files, so they are only there while the other mod is.
+
 There are no patches. What changes beavers, such as being away, needs on the way and newcomers, goes through Package Beaver.
 
 ## Settings
@@ -111,12 +122,15 @@ With Mod Settings installed:
 | Expeditions cost half the science | Off |
 | Nobody dies on an expedition | Off |
 | More than three teams can travel at once | Off |
+| Teams can take a book, and trips from the fifth part on are harder without one | On |
 
 ## Works with other mods
 
 - **[Better Toolbar](https://steamcommunity.com/sharedfiles/filedetails/?id=3860876701)** 0.6.8 or newer: supported. Without it the buildings have a toolbar group of their own.
-- **Beaver Hearth & Harvest** 0.4.5 or newer: the third town also wants its feast dish.
-- **Beaver Library**: a scout's strength, stamina and intelligence count on a trip, when that mod's bonuses are switched on.
+- **[Better Maps](https://steamcommunity.com/sharedfiles/filedetails/?id=3863623641)** 0.3 or newer: the river gets its own live map, with the places your scouts found, roads, teams on their way, and where somebody is missing. A click on a place opens the river map there.
+- **[Beaver House Paint](https://steamcommunity.com/sharedfiles/filedetails/?id=3865901997)** 0.7.0.1 or newer: Lanternreach buys its paintings and Greasewick its panels, with a contract for each of the three kinds.
+- **[Beaver Hearth & Harvest](https://steamcommunity.com/sharedfiles/filedetails/?id=3865889444)** 0.4.5 or newer: the third town also wants its feast dish.
+- **[Beaver Library](https://steamcommunity.com/sharedfiles/filedetails/?id=3865763618)**: a scout's strength, stamina and intelligence count on a trip, when that mod's bonuses are switched on.
 
 Mods that change the recipes or goods that the towns trade can make a contract too good or too bad.
 
@@ -151,7 +165,7 @@ Post in the Discussions tab of the [Workshop page](https://steamcommunity.com/sh
 
 ## About
 
-- Version described: 0.7.0.11. The version history is in the Workshop page's Change Notes.
+- Version described: 0.10.0.1. The version history is in the Workshop page's Change Notes.
 - Made with the help of AI: AI tools were used to write, test and document this mod.
 - Licence: [MIT](LICENSE). You may reuse and change this code if you keep the copyright notice. It covers this repository only, not the game or other mods.
 - This is a fan-made mod. It is not made or endorsed by Mechanistry.

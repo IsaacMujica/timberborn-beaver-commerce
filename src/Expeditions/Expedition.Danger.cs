@@ -50,6 +50,11 @@ namespace BeaverExpeditions
         /// <summary>Nobody dies of a wound, hunger or a lost way. A game setting.</summary>
         public bool NobodyDies { get; set; }
 
+        /// <summary>No rules of books, also for a team that is away. A book in its packs only comes home again. A game setting.</summary>
+        public bool BooksOff { get; set; }
+
+        private TripBook BookNow => BooksOff ? TripBook.OldRules : Book;
+
         /// <summary>Where help has to go, as far as the player knows.</summary>
         public int KnownPart => State == TripState.Searching ? Math.Max(1, LostPart) : PartAt(LastReport?.Position ?? 0);
 
@@ -113,8 +118,7 @@ namespace BeaverExpeditions
                 foreach (var scout in _scouts.Where(IsOnTheRoad)) Learn(scout, RiverRules.PointsForDays(Level, 4));
                 MostDays = 99;
                 Fill(DaysHome + RescueSpareDays);
-                State = TripState.WayHome;
-                NextDay = Time;
+                StartHome();
                 happened.Add(TripEvent.FoundTeam);
                 return;
             }
@@ -138,8 +142,7 @@ namespace BeaverExpeditions
             StrandedSince = HungrySince = HeldUntil = 0;
             SupplyPart = 0;
             if (Open != null) CloseEvent();
-            State = TripState.WayHome;
-            NextDay = Time;
+            StartHome();
             Fill(DaysHome + SpareDays);
         }
 
@@ -170,8 +173,7 @@ namespace BeaverExpeditions
             if (_river.Random() < RiverRules.SelfRescueChance(Part, BestTitle, Bundles.Count > 0) * (1 + Gifts.Stamina))
             {
                 StrandedSince = HungrySince = 0;
-                State = TripState.WayHome;
-                NextDay = Time;
+                StartHome();
                 Fill(DaysHome + 1);
                 happened.Add(TripEvent.SavedThemselves);
             }

@@ -40,9 +40,12 @@ namespace BeaverCommerce.Settings
         public ModSetting<bool> ManyTeams { get; } =
             new ModSetting<bool>(false, ModSettingDescriptor.CreateLocalized("BeaverExpeditions.Setting.ManyTeams"));
 
+        public ModSetting<bool> Books { get; } =
+            new ModSetting<bool>(true, ModSettingDescriptor.CreateLocalized("BeaverExpeditions.Setting.Books"));
+
         protected override void OnAfterLoad()
         {
-            foreach (var setting in new[] { Expeditions, ExpeditionsHalfPrice, NobodyDies, ManyTeams }) setting.ValueChanged += (_, _) => Apply();
+            foreach (var setting in new[] { Expeditions, ExpeditionsHalfPrice, NobodyDies, ManyTeams, Books }) setting.ValueChanged += (_, _) => Apply();
             LimitDocks.ValueChanged += (_, _) => Apply();
             OpenWithoutWonder.ValueChanged += (_, _) => Apply();
             Apply();
@@ -51,7 +54,7 @@ namespace BeaverCommerce.Settings
         private void Apply()
         {
             CommerceSettings.Set(OpenWithoutWonder.Value, LimitDocks.Value);
-            ExpeditionSettings.Set(Expeditions.Value, ExpeditionsHalfPrice.Value ? 50 : 100, NobodyDies.Value, ManyTeams.Value);
+            ExpeditionSettings.Set(Expeditions.Value, ExpeditionsHalfPrice.Value ? 50 : 100, NobodyDies.Value, ManyTeams.Value, Books.Value);
         }
     }
 }

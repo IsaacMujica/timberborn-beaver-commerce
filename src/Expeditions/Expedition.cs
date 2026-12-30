@@ -43,12 +43,18 @@ namespace BeaverExpeditions
         public double Position { get; set; }
 
         public int Food { get; set; }
+
+        /// <summary>How much travel food they left with. What they find or get on the way is eaten first, so no more than this comes home of it.</summary>
+        public int TravelFood { get; set; }
+
         public int Water { get; set; }
         public int Letters { get; set; }
         public int Medicine { get; set; }
 
         /// <summary>The title of each bundle.</summary>
         public List<int> Bundles { get; } = new List<int>();
+
+        public TripBook Book { get; set; }
 
         /// <summary>Most days of food that fit into the packs.</summary>
         public double MostDays { get; set; }
@@ -148,6 +154,7 @@ namespace BeaverExpeditions
             Time = LeftOn = now;
             NextNight = now + 1;
             Food = packs.Food;
+            TravelFood = packs.TravelFood;
             Water = packs.Water;
             Letters = packs.Letters;
             Medicine = packs.Medicine;
@@ -155,6 +162,7 @@ namespace BeaverExpeditions
             MostDays = packs.MostDays;
             Price = packs.Price;
             Gifts = packs.Gifts;
+            Book = packs.Book;
             if (IsRescue) HelpArrives = now + RescueDays();
             Tell();
         }
@@ -163,8 +171,7 @@ namespace BeaverExpeditions
         {
             if (State == TripState.Gathering) End();
             if (State != TripState.Out || IsRescue) return;
-            State = TripState.WayHome;
-            NextDay = Time;
+            StartHome();
         }
 
         /// <summary>Takes a beaver off the list, because it died or is gone.</summary>
@@ -225,10 +232,11 @@ namespace BeaverExpeditions
         {
             _scouts.Clear();
             State = TripState.None;
-            Position = HeldUntil = Ahead = NextDay = NextNight = DecideAt = HungrySince = StrandedSince = HelpArrives = LastLetter = MostDays = 0;
-            Food = Water = Letters = Medicine = DaysThere = EventsMet = Answer = SupplyPart = LostPart = Price = 0;
+            Position = HeldUntil = Ahead = NextDay = NextNight = DecideAt = HungrySince = StrandedSince = HelpArrives = LastLetter = MostDays = TurnedOn = 0;
+            Food = TravelFood = Water = Letters = Medicine = DaysThere = EventsMet = Answer = SupplyPart = LostPart = Price = 0;
             SupplyToGoOn = WasRescued = IsRescue = false;
             Gifts = default;
+            Book = TripBook.OldRules;
             Letter = LetterState.None;
             Open = null;
             LastReport = Waiting = null;
@@ -256,10 +264,16 @@ namespace BeaverExpeditions
             return DaysOfSupplies() <= Math.Max(.1, least);
         }
 
-        private void TurnBack(List<TripEvent> happened)
+        private void StartHome()
         {
             State = TripState.WayHome;
             NextDay = Time;
+            if (TurnedOn <= 0) TurnedOn = Time;
+        }
+
+        private void TurnBack(List<TripEvent> happened)
+        {
+            StartHome();
             happened.Add(TripEvent.TurnedBack);
         }
 
@@ -344,11 +358,25 @@ namespace BeaverExpeditions
 
         private void DiscoverOne()
         {
-            var place = _river.DrawPlace(Part, Part == Level, PlacesSeen);
+            var isBlind = BookNow == TripBook.None && Part == RiverRules.Levels; // the last part is full of old signs
+            if (isBlind && _river.Random() < RiverRules.HiddenWithoutBook) return;
+            var place = _river.DrawPlace(Part, Part == Level && !isBlind, PlacesSeen);
             if (place >= 0) PlacesSeen.Add(place);
         }
 
-        private void Learn(Scout<T> scout, double points) => scout.Points += points * (1 + Gifts.Intelligence);
+        private void Learn(Scout<T> scout, double points)
+        {
+            points *= 1 + Gifts.Intelligence;
+            scout.Points += points;
+            if (BookNow == TripBook.Whole) scout.PointsWithBook += points;
+        }
+
+        /// <summary>At home, once: a little more of what this scout learned while the book was whole. After a rescue only half of it.</summary>
+        public void LearnFromBook(Scout<T> scout)
+        {
+            scout.Points += RiverRules.BookPoints * (WasRescued ? .5 : 1) * scout.PointsWithBook;
+            scout.PointsWithBook = 0;
+        }
 
         /// <summary>Food and water for so many days, but never more than the packs hold.</summary>
         private void Fill(double days)

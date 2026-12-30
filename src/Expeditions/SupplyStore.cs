@@ -44,8 +44,10 @@ namespace BeaverExpeditions
             var spec = subject.GetComponent<ExpeditionsScoutPostSpec>();
             var goods = new List<(string Good, int Most)>
             {
-                (spec.Food, spec.FoodCapacity), (spec.Water, spec.WaterCapacity), (spec.Letter, spec.LetterCapacity), (spec.Medicine, spec.MedicineCapacity)
+                (spec.Food, spec.FoodCapacity), (spec.Water, spec.WaterCapacity), (spec.Letter, spec.LetterCapacity), (spec.Medicine, spec.MedicineCapacity),
+                (spec.Book, spec.BookCapacity)
             };
+            if (!string.IsNullOrEmpty(spec.TravelFood)) goods.Add((spec.TravelFood, spec.TravelFoodCapacity));
             goods.AddRange(spec.Bundles.Select(bundle => (bundle, spec.BundleCapacity)));
             subject.InitializeInventory(decorator, Fill(_factory, decorator, InventoryName, goods));
         }
