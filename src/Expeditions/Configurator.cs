@@ -74,6 +74,10 @@ namespace BeaverExpeditions
                 builder.AddDecorator<RoadStation, AutoEmptiable>();
                 builder.AddDecorator<RoadStation, Emptiable>();
                 builder.AddDecorator<RoadStation, FillInputHaulBehaviorProvider>();
+                // Haulers ask every store what to do with it. Without all three the game stops when one of them looks for work.
+                builder.AddDecorator<RoadStation, EmptyInventoriesWorkplaceBehavior>();
+                builder.AddDecorator<RoadStation, FillInputWorkplaceBehavior>();
+                builder.AddDecorator<RoadStation, RemoveUnwantedStockWorkplaceBehavior>();
                 builder.AddDedicatedDecorator(_road);
                 return builder.Build();
             }
